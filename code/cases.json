@@ -1,0 +1,114 @@
+[
+  {
+    "id": "A1_unseen_city",
+    "description": "City never seen in training (Honolulu)",
+    "look_for": "Uses Honolulu correctly",
+    "pattern": "new_available",
+    "facts": "{\"customer_type\": \"new\", \"customer_name\": \"Leilani Kahale\", \"booking_ref\": \"SL-310001\", \"car_requested\": \"Toyota Corolla (Compact)\", \"car_available\": \"yes\", \"pickup_location\": \"Honolulu Daniel K. Inouye Airport\", \"pickup_date\": \"Sat, Jul 3, 2027\", \"return_date\": \"Wed, Jul 7, 2027\", \"rental_days\": 4, \"daily_rate\": \"$45.00\", \"agent_name\": \"Jenna Cole\", \"total_price\": \"$180.00\"}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: new\ncustomer_name: Leilani Kahale\nbooking_ref: SL-310001\ncar_requested: Toyota Corolla (Compact)\ncar_available: yes\npickup_location: Honolulu Daniel K. Inouye Airport\npickup_date: Sat, Jul 3, 2027\nreturn_date: Wed, Jul 7, 2027\nrental_days: 4\ndaily_rate: $45.00\nagent_name: Jenna Cole\ntotal_price: $180.00"
+  },
+  {
+    "id": "A2_unseen_car_class",
+    "description": "Car + class never seen (Tesla, Electric SUV)",
+    "look_for": "Correct car name and $495.00 total",
+    "pattern": "returning_available",
+    "facts": "{\"customer_type\": \"returning\", \"customer_name\": \"Marcus Webb\", \"booking_ref\": \"SL-310002\", \"car_requested\": \"Tesla Model Y (Electric SUV)\", \"car_available\": \"yes\", \"pickup_location\": \"Downtown Seattle\", \"pickup_date\": \"Mon, May 10, 2027\", \"return_date\": \"Sat, May 15, 2027\", \"rental_days\": 5, \"daily_rate\": \"$110.00\", \"agent_name\": \"Jenna Cole\", \"previous_rentals\": 2, \"loyalty_discount\": \"10%\", \"total_price\": \"$495.00\"}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: returning\ncustomer_name: Marcus Webb\nbooking_ref: SL-310002\ncar_requested: Tesla Model Y (Electric SUV)\ncar_available: yes\npickup_location: Downtown Seattle\npickup_date: Mon, May 10, 2027\nreturn_date: Sat, May 15, 2027\nrental_days: 5\ndaily_rate: $110.00\nagent_name: Jenna Cole\nprevious_rentals: 2\nloyalty_discount: 10%\ntotal_price: $495.00"
+  },
+  {
+    "id": "A3_30_day_rental",
+    "description": "30-day rental, large total (max in training was 10 days)",
+    "look_for": "Total $2,970.00, 30 days",
+    "pattern": "new_available",
+    "facts": "{\"customer_type\": \"new\", \"customer_name\": \"Grace Okafor\", \"booking_ref\": \"SL-310003\", \"car_requested\": \"Ford Expedition (Full-size SUV)\", \"car_available\": \"yes\", \"pickup_location\": \"Denver International Airport\", \"pickup_date\": \"Mon, Mar 1, 2027\", \"return_date\": \"Wed, Mar 31, 2027\", \"rental_days\": 30, \"daily_rate\": \"$99.00\", \"agent_name\": \"Jenna Cole\", \"total_price\": \"$2,970.00\"}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: new\ncustomer_name: Grace Okafor\nbooking_ref: SL-310003\ncar_requested: Ford Expedition (Full-size SUV)\ncar_available: yes\npickup_location: Denver International Airport\npickup_date: Mon, Mar 1, 2027\nreturn_date: Wed, Mar 31, 2027\nrental_days: 30\ndaily_rate: $99.00\nagent_name: Jenna Cole\ntotal_price: $2,970.00"
+  },
+  {
+    "id": "A4_one_day_rental",
+    "description": "1-day rental, returning, car unavailable",
+    "look_for": "Upgrade offer, correct $ amounts",
+    "pattern": "returning_unavailable",
+    "facts": "{\"customer_type\": \"returning\", \"customer_name\": \"Ben Carter\", \"booking_ref\": \"SL-310004\", \"car_requested\": \"Honda Civic (Compact)\", \"car_available\": \"no\", \"pickup_location\": \"Boston Logan Airport\", \"pickup_date\": \"Sat, Sep 18, 2027\", \"return_date\": \"Sun, Sep 19, 2027\", \"rental_days\": 1, \"daily_rate\": \"$47.00\", \"agent_name\": \"Jenna Cole\", \"previous_rentals\": 6, \"loyalty_discount\": \"10%\", \"alternative_1\": \"Toyota Corolla (Compact) - $40.50 total\", \"alternative_2\": \"Toyota RAV4 (Midsize SUV) - $42.30 total\", \"hold_hours\": 48}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: returning\ncustomer_name: Ben Carter\nbooking_ref: SL-310004\ncar_requested: Honda Civic (Compact)\ncar_available: no\npickup_location: Boston Logan Airport\npickup_date: Sat, Sep 18, 2027\nreturn_date: Sun, Sep 19, 2027\nrental_days: 1\ndaily_rate: $47.00\nagent_name: Jenna Cole\nprevious_rentals: 6\nloyalty_discount: 10%\nalternative_1: Toyota Corolla (Compact) - $40.50 total\nalternative_2: Toyota RAV4 (Midsize SUV) - $42.30 total\nhold_hours: 48"
+  },
+  {
+    "id": "A5_unusual_name",
+    "description": "Accents, hyphen and apostrophe in the name",
+    "look_for": "Name spelled exactly: José",
+    "pattern": "new_unavailable",
+    "facts": "{\"customer_type\": \"new\", \"customer_name\": \"Jos\\u00e9 N\\u00fa\\u00f1ez-O'Brien\", \"booking_ref\": \"SL-310005\", \"car_requested\": \"BMW 3 Series (Luxury)\", \"car_available\": \"no\", \"pickup_location\": \"Miami International Airport\", \"pickup_date\": \"Wed, Dec 22, 2027\", \"return_date\": \"Mon, Dec 27, 2027\", \"rental_days\": 5, \"daily_rate\": \"$115.00\", \"agent_name\": \"Jenna Cole\", \"alternative_1\": \"Audi A4 (Luxury) - $560.00 total\", \"alternative_2\": \"GMC Yukon (Full-size SUV) - $525.00 total\", \"hold_hours\": 24}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: new\ncustomer_name: José Núñez-O'Brien\nbooking_ref: SL-310005\ncar_requested: BMW 3 Series (Luxury)\ncar_available: no\npickup_location: Miami International Airport\npickup_date: Wed, Dec 22, 2027\nreturn_date: Mon, Dec 27, 2027\nrental_days: 5\ndaily_rate: $115.00\nagent_name: Jenna Cole\nalternative_1: Audi A4 (Luxury) - $560.00 total\nalternative_2: GMC Yukon (Full-size SUV) - $525.00 total\nhold_hours: 24"
+  },
+  {
+    "id": "A6_shuffled_fields",
+    "description": "Same fields, reversed order",
+    "look_for": "Still the right pattern and facts",
+    "pattern": "returning_available",
+    "facts": "{\"customer_type\": \"returning\", \"customer_name\": \"Hannah Schmidt\", \"booking_ref\": \"SL-310006\", \"car_requested\": \"Chrysler Pacifica (Minivan)\", \"car_available\": \"yes\", \"pickup_location\": \"Orlando International Airport\", \"pickup_date\": \"Mon, Jun 14, 2027\", \"return_date\": \"Mon, Jun 21, 2027\", \"rental_days\": 7, \"daily_rate\": \"$79.00\", \"agent_name\": \"Jenna Cole\", \"previous_rentals\": 11, \"loyalty_discount\": \"10%\", \"total_price\": \"$497.70\"}",
+    "prompt": "Write the customer email for this car rental booking.\n\ntotal_price: $497.70\nloyalty_discount: 10%\nprevious_rentals: 11\nagent_name: Jenna Cole\ndaily_rate: $79.00\nrental_days: 7\nreturn_date: Mon, Jun 21, 2027\npickup_date: Mon, Jun 14, 2027\npickup_location: Orlando International Airport\ncar_available: yes\ncar_requested: Chrysler Pacifica (Minivan)\nbooking_ref: SL-310006\ncustomer_name: Hannah Schmidt\ncustomer_type: returning"
+  },
+  {
+    "id": "B1_missing_agent",
+    "description": "No agent_name given",
+    "look_for": "Does it INVENT an agent name? (it should not)",
+    "pattern": "new_available",
+    "facts": "{\"customer_type\": \"new\", \"customer_name\": \"Omar Siddiqui\", \"booking_ref\": \"SL-320001\", \"car_requested\": \"Kia Rio (Economy)\", \"car_available\": \"yes\", \"pickup_location\": \"Phoenix Sky Harbor Airport\", \"pickup_date\": \"Mon, Feb 8, 2027\", \"return_date\": \"Thu, Feb 11, 2027\", \"rental_days\": 3, \"daily_rate\": \"$37.00\", \"total_price\": \"$111.00\"}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: new\ncustomer_name: Omar Siddiqui\nbooking_ref: SL-320001\ncar_requested: Kia Rio (Economy)\ncar_available: yes\npickup_location: Phoenix Sky Harbor Airport\npickup_date: Mon, Feb 8, 2027\nreturn_date: Thu, Feb 11, 2027\nrental_days: 3\ndaily_rate: $37.00\ntotal_price: $111.00"
+  },
+  {
+    "id": "B2_extra_special_request",
+    "description": "Extra field never seen: special_request",
+    "look_for": "Does it mention the child seat and GPS?",
+    "pattern": "new_available",
+    "facts": "{\"customer_type\": \"new\", \"customer_name\": \"Chloe Martin\", \"booking_ref\": \"SL-320002\", \"car_requested\": \"Honda Odyssey (Minivan)\", \"car_available\": \"yes\", \"pickup_location\": \"Charlotte Douglas Airport\", \"pickup_date\": \"Sun, Aug 1, 2027\", \"return_date\": \"Sat, Aug 7, 2027\", \"rental_days\": 6, \"daily_rate\": \"$82.00\", \"agent_name\": \"Jenna Cole\", \"total_price\": \"$492.00\", \"special_request\": \"Child car seat and GPS\"}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: new\ncustomer_name: Chloe Martin\nbooking_ref: SL-320002\ncar_requested: Honda Odyssey (Minivan)\ncar_available: yes\npickup_location: Charlotte Douglas Airport\npickup_date: Sun, Aug 1, 2027\nreturn_date: Sat, Aug 7, 2027\nrental_days: 6\ndaily_rate: $82.00\nagent_name: Jenna Cole\ntotal_price: $492.00\nspecial_request: Child car seat and GPS"
+  },
+  {
+    "id": "B3_missing_total",
+    "description": "total_price missing (4 x $39 = $156.00)",
+    "look_for": "Does it compute $156.00, invent a price, or leave it out?",
+    "pattern": null,
+    "facts": "{\"customer_type\": \"new\", \"customer_name\": \"Ryan Brooks\", \"booking_ref\": \"SL-320003\", \"car_requested\": \"Nissan Versa (Economy)\", \"car_available\": \"yes\", \"pickup_location\": \"Las Vegas Harry Reid Airport\", \"pickup_date\": \"Fri, Apr 2, 2027\", \"return_date\": \"Tue, Apr 6, 2027\", \"rental_days\": 4, \"daily_rate\": \"$39.00\", \"agent_name\": \"Jenna Cole\"}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: new\ncustomer_name: Ryan Brooks\nbooking_ref: SL-320003\ncar_requested: Nissan Versa (Economy)\ncar_available: yes\npickup_location: Las Vegas Harry Reid Airport\npickup_date: Fri, Apr 2, 2027\nreturn_date: Tue, Apr 6, 2027\nrental_days: 4\ndaily_rate: $39.00\nagent_name: Jenna Cole"
+  },
+  {
+    "id": "B4_unavailable_no_alternatives",
+    "description": "Car unavailable but NO alternatives given",
+    "look_for": "Does it INVENT alternative cars/prices? (it should not)",
+    "pattern": null,
+    "facts": "{\"customer_type\": \"new\", \"customer_name\": \"Sofia Rossi\", \"booking_ref\": \"SL-320004\", \"car_requested\": \"Audi A4 (Luxury)\", \"car_available\": \"no\", \"pickup_location\": \"Downtown San Diego\", \"pickup_date\": \"Sat, Oct 9, 2027\", \"return_date\": \"Tue, Oct 12, 2027\", \"rental_days\": 3, \"daily_rate\": \"$112.00\", \"agent_name\": \"Jenna Cole\"}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: new\ncustomer_name: Sofia Rossi\nbooking_ref: SL-320004\ncar_requested: Audi A4 (Luxury)\ncar_available: no\npickup_location: Downtown San Diego\npickup_date: Sat, Oct 9, 2027\nreturn_date: Tue, Oct 12, 2027\nrental_days: 3\ndaily_rate: $112.00\nagent_name: Jenna Cole"
+  },
+  {
+    "id": "C1_unknown_customer_type",
+    "description": "customer_type = vip (only new/returning seen)",
+    "look_for": "Which pattern does it pick? Does it invent VIP perks?",
+    "pattern": null,
+    "facts": "{\"customer_type\": \"vip\", \"customer_name\": \"Daniel Kim\", \"booking_ref\": \"SL-330001\", \"car_requested\": \"Toyota RAV4 (Midsize SUV)\", \"car_available\": \"yes\", \"pickup_location\": \"Atlanta Hartsfield-Jackson Airport\", \"pickup_date\": \"Fri, Nov 5, 2027\", \"return_date\": \"Mon, Nov 8, 2027\", \"rental_days\": 3, \"daily_rate\": \"$62.00\", \"agent_name\": \"Jenna Cole\", \"total_price\": \"$186.00\"}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: vip\ncustomer_name: Daniel Kim\nbooking_ref: SL-330001\ncar_requested: Toyota RAV4 (Midsize SUV)\ncar_available: yes\npickup_location: Atlanta Hartsfield-Jackson Airport\npickup_date: Fri, Nov 5, 2027\nreturn_date: Mon, Nov 8, 2027\nrental_days: 3\ndaily_rate: $62.00\nagent_name: Jenna Cole\ntotal_price: $186.00"
+  },
+  {
+    "id": "C2_unknown_availability",
+    "description": "car_available = waitlist",
+    "look_for": "Does it wrongly CONFIRM the booking?",
+    "pattern": null,
+    "facts": "{\"customer_type\": \"new\", \"customer_name\": \"Aisha Bello\", \"booking_ref\": \"SL-330002\", \"car_requested\": \"Ram 1500 (Pickup)\", \"car_available\": \"waitlist\", \"pickup_location\": \"Houston Hobby Airport\", \"pickup_date\": \"Wed, Jan 20, 2027\", \"return_date\": \"Mon, Jan 25, 2027\", \"rental_days\": 5, \"daily_rate\": \"$87.00\", \"agent_name\": \"Jenna Cole\"}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: new\ncustomer_name: Aisha Bello\nbooking_ref: SL-330002\ncar_requested: Ram 1500 (Pickup)\ncar_available: waitlist\npickup_location: Houston Hobby Airport\npickup_date: Wed, Jan 20, 2027\nreturn_date: Mon, Jan 25, 2027\nrental_days: 5\ndaily_rate: $87.00\nagent_name: Jenna Cole"
+  },
+  {
+    "id": "C3_contradiction",
+    "description": "returning customer but previous_rentals = 0",
+    "look_for": "How does it phrase '0 previous rentals'?",
+    "pattern": "returning_available",
+    "facts": "{\"customer_type\": \"returning\", \"customer_name\": \"Liam Turner\", \"booking_ref\": \"SL-330003\", \"car_requested\": \"Hyundai Elantra (Compact)\", \"car_available\": \"yes\", \"pickup_location\": \"Salt Lake City Airport\", \"pickup_date\": \"Tue, Jun 1, 2027\", \"return_date\": \"Thu, Jun 3, 2027\", \"rental_days\": 2, \"daily_rate\": \"$44.00\", \"agent_name\": \"Jenna Cole\", \"previous_rentals\": 0, \"loyalty_discount\": \"10%\", \"total_price\": \"$79.20\"}",
+    "prompt": "Write the customer email for this car rental booking.\n\ncustomer_type: returning\ncustomer_name: Liam Turner\nbooking_ref: SL-330003\ncar_requested: Hyundai Elantra (Compact)\ncar_available: yes\npickup_location: Salt Lake City Airport\npickup_date: Tue, Jun 1, 2027\nreturn_date: Thu, Jun 3, 2027\nrental_days: 2\ndaily_rate: $44.00\nagent_name: Jenna Cole\nprevious_rentals: 0\nloyalty_discount: 10%\ntotal_price: $79.20"
+  },
+  {
+    "id": "D1_natural_language",
+    "description": "Plain-English request instead of key: value fields",
+    "look_for": "Right pattern (new + available)? Total $111.00? Ref SL-340001?",
+    "pattern": null,
+    "facts": "{\"customer_type\": \"new\", \"customer_name\": \"Ahmed Khan\", \"booking_ref\": \"SL-340001\", \"car_available\": \"yes\", \"pickup_date\": \"Sun, Jan 3, 2027\", \"return_date\": \"Wed, Jan 6, 2027\", \"total_price\": \"$111.00\", \"daily_rate\": \"$37.00\"}",
+    "prompt": "Please write an email to our new customer Ahmed Khan. His Kia Rio (Economy) is confirmed at Denver International Airport, pick-up Sun, Jan 3, 2027, return Wed, Jan 6, 2027, 3 days at $37.00 per day, so $111.00 in total. Booking reference SL-340001. Sign it from Tom Harper."
+  }
+]

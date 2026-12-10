@@ -1,0 +1,20 @@
+# model weights and archives (too big for git)
+*.safetensors
+*.bin
+*.pt
+*.tar.gz
+*.zip
+
+# generated data (re-create with 01_prepare_data.ipynb)
+train.jsonl
+test.jsonl
+
+# Jupyter / Python clutter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# secrets
+.env
+*.pem
+credentials*
